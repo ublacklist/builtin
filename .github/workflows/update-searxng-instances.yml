@@ -15,7 +15,9 @@ concurrency:
   group: ${{ github.workflow }}
 
 jobs:
-  update-searxng-instances:
+  # The pull-request job holds the key of ublacklist-bot. What runs the script
+  # and its dependencies stays in the update job.
+  update:
     runs-on: ubuntu-latest
 
     timeout-minutes: 30
@@ -33,6 +35,48 @@ jobs:
 
       - name: pnpm update-searxng-instances
         run: pnpm update-searxng-instances
+
+      - name: Save the changes
+        run: |
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/update.patch"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: update
+          path: ${{ runner.temp }}/update.patch
+          if-no-files-found: error
+          retention-days: 1
+
+  pull-request:
+    needs: update
+
+    environment:
+      name: bot
+      deployment: false
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: update
+          path: ${{ runner.temp }}
+
+      - name: Apply the changes
+        run: |
+          if [[ -s "$RUNNER_TEMP/update.patch" ]]; then
+            git apply "$RUNNER_TEMP/update.patch"
+          fi
 
       - name: Generate token
         id: generate-token
