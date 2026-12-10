@@ -16,7 +16,14 @@ pages:
     results:
       - name: Web
         root: .snippet[data-type="web"]
-        url: a
+        # Brave replaces the link with an opaque redirect (/go/v1#...), which
+        # leaves the breadcrumb as the only source of the result's domain.
+        url:
+          - or
+          - - - regexExclude
+              - "^https://(safe\\.)?search\\.brave\\.com/go/"
+              - [property, href, a]
+            - [domainToURL, cite.snippet-url]
         props:
           title: .title
           $category: [const, "web"]
