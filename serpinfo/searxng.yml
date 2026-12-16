@@ -1,6 +1,6 @@
 name: SearXNG
 homepage: https://github.com/ublacklist/builtin#readme
-lastModified: 2026-12-08T14:48:56Z
+lastModified: 2026-12-16T23:44:56Z
 
 pages:
   - name: All
@@ -58,6 +58,7 @@ pages:
       - https://search.liuzj.net/*
       - https://search.lumy.live/*
       - https://search.minus27315.dev/*
+      - https://search.misttechnologies.net/*
       - https://search.mizuki.st/*
       - https://search.pereira.is/*
       - https://search.pi.vps.pw/*
