@@ -14,19 +14,19 @@
     "update-searxng-instances": "node ./scripts/update-searxng-instances.ts"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@ublacklist/serpinfo": "3.0.0",
-    "lefthook": "2.2.4",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "lefthook": "2.3.3",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.14.0",
+      "version": "26.15.0",
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.29.0"
 }
