@@ -2,7 +2,7 @@ name: Update SearXNG instances
 
 on:
   schedule:
-    - cron: "0 18 * * 3"
+    - cron: "0 18 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -88,7 +88,6 @@ jobs:
           permission-pull-requests: write
 
       - name: Create pull request
-        id: create-pull-request
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           token: ${{ steps.generate-token.outputs.token }}
@@ -96,10 +95,3 @@ jobs:
           branch: update-searxng-instances
           sign-commits: true
           title: "[SearXNG] Update instances"
-
-      - name: Enable auto-merge
-        if: steps.create-pull-request.outputs.pull-request-number
-        run: gh pr merge --squash --auto "$PULL_REQUEST_NUMBER"
-        env:
-          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
-          PULL_REQUEST_NUMBER: ${{ steps.create-pull-request.outputs.pull-request-number }}
