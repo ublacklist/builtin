@@ -17,14 +17,14 @@
     "@types/node": "26.6.12",
     "@ublacklist/serpinfo": "3.0.0",
     "lefthook": "2.3.3",
-    "oxfmt": "0.83.0",
-    "oxlint": "1.98.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "tsrs": "7.1.0"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.15.0",
+      "version": "26.15.1",
       "onFail": "download"
     }
   },
