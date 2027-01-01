@@ -1,6 +1,6 @@
 name: SearXNG
 homepage: https://github.com/ublacklist/builtin#readme
-lastModified: 2026-12-16T23:44:56Z
+lastModified: 2027-01-01T23:33:02Z
 
 pages:
   - name: All
@@ -32,6 +32,7 @@ pages:
       # DO NOT EDIT: The instance list is periodically retrieved from [searxng/searx-instances](https://github.com/searxng/searx-instances).
       - https://anonsearch.win/*
       - https://baresearch.org/*
+      - https://boymoder.org/*
       - https://failsearx.culturanerd.it/*
       - https://find.xenorio.xyz/*
       - https://grep.vim.wtf/*
@@ -51,7 +52,6 @@ pages:
       - https://search.ethibox.fr/*
       - https://search.femboy.ad/*
       - https://search.hbubli.cc/*
-      - https://search.im-in.space/*
       - https://search.incyberia.net/*
       - https://search.inetol.net/*
       - https://search.jeremyh.xyz/*
